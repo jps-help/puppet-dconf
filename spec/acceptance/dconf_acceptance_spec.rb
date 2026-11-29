@@ -32,7 +32,7 @@ describe 'dconf' do
       end
     end
 
-    describe package(fact('os.family') == 'Debian' ? 'dconf-cli' : 'dconf') do
+    describe package((fact('os.family') == 'Debian') ? 'dconf-cli' : 'dconf') do
       it { is_expected.to be_installed }
     end
 

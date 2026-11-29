@@ -11,6 +11,7 @@ describe 'dconf' do
       it { is_expected.to contain_file('/etc/dconf') }
       it { is_expected.to contain_file('/etc/dconf/db') }
       it { is_expected.to contain_file('/etc/dconf/profile') }
+
       case os_facts[:osfamily]
       when 'Debian'
         it { is_expected.to contain_package('dconf-cli').with_ensure('installed') }
