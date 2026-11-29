@@ -55,6 +55,20 @@ describe 'dconf::db' do
           it { is_expected.to contain_file("/etc/dconf/db/#{title}.d/locks").with_purge(true).that_notifies('Exec[dconf_update]') }
         end
       end
+
+      context 'with an additional keyfile in the same db' do
+        let(:post_condition) do
+          <<~PUPPET
+            dconf::db_keyfile { '#{title}_extra':
+              parent_db => '/etc/dconf/db/#{title}.d',
+              settings  => { 'org/gnome/desktop/privacy' => { 'disable-microphone' => 'true' } },
+            }
+          PUPPET
+        end
+
+        it { is_expected.to compile.with_all_deps }
+        it { is_expected.to contain_file("/etc/dconf/db/#{title}.d/50-#{title}_extra").that_requires("File[/etc/dconf/db/#{title}.d]") }
+      end
     end
   end
 end

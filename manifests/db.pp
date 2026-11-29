@@ -26,20 +26,17 @@
 #     ],
 #
 # @example Managing multiple config files for the same db
-#   dconf::db { 'system-proxy':
-#     db_dir      => '/etc/dconf/db/local.d',
-#     db_filename => 'system-proxy',
-#     settings    => {
+#   dconf::db { 'local':
+#     settings => {
 #       'system/proxy/http' => {
 #         'host'    => "'172.16.0.1'",
 #         'enabled' => 'true',
 #       },
 #     },
 #   }
-#   dconf::db { 'disable-microphone':
-#     db_dir      => '/etc/dconf/db/local.d',
-#     db_filename => 'disable-micrphone',
-#     settings    => {
+#   dconf::db_keyfile { 'local_disable-microphone':
+#     parent_db => '/etc/dconf/db/local.d',
+#     settings  => {
 #       'org/gnome/desktop/privacy' => {
 #         'disable-microphone' => 'true',
 #       },
