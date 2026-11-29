@@ -4,7 +4,6 @@ require 'spec_helper'
 
 describe 'dconf::db' do
   let(:title) { 'example' }
-  let(:pre_condition) { 'include dconf' }
   let(:params) do
     {
       'settings' => {
@@ -25,6 +24,13 @@ describe 'dconf::db' do
       it { is_expected.to contain_file("/etc/dconf/db/#{title}.d").with_ensure('directory') }
       it { is_expected.to contain_dconf__db_keyfile("#{title}_default") }
       it { is_expected.to contain_file("/etc/dconf/db/#{title}.d/00-#{title}_default") }
+
+      context 'with a custom db_base_dir' do
+        let(:pre_condition) { "class { 'dconf': db_base_dir => '/opt/dconf/db' }" }
+
+        it { is_expected.to contain_file("/opt/dconf/db/#{title}.d").with_ensure('directory') }
+        it { is_expected.to contain_file("/opt/dconf/db/#{title}.d/locks").with_ensure('directory') }
+      end
 
       context 'with locks' do
         let(:params) do

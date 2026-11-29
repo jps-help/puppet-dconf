@@ -188,11 +188,11 @@ Default value: `undef`
 
 ##### <a name="-dconf--db--db_dir"></a>`db_dir`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
-Absolute path of the dconf db directory
+Absolute path of the dconf db directory. Defaults to `${dconf::db_base_dir}/${name}.d`
 
-Default value: `"${dconf::db_base_dir}/${name}.d"`
+Default value: `undef`
 
 ##### <a name="-dconf--db--db_filename"></a>`db_filename`
 
@@ -204,19 +204,19 @@ Default value: `"${name}_default"`
 
 ##### <a name="-dconf--db--db_file"></a>`db_file`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 Absolute path of the dconf db file
 
-Default value: `"${db_dir}/${db_filename}"`
+Default value: `undef`
 
 ##### <a name="-dconf--db--locks_dir"></a>`locks_dir`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
-Absolute path of the dconf db locks directory
+Absolute path of the dconf db locks directory. Defaults to `${db_dir}/locks`
 
-Default value: `"${db_dir}/locks"`
+Default value: `undef`
 
 ##### <a name="-dconf--db--locks_filename"></a>`locks_filename`
 
@@ -228,11 +228,11 @@ Default value: `$db_filename`
 
 ##### <a name="-dconf--db--locks_file"></a>`locks_file`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 Absolute path of the dconf db locks file
 
-Default value: `"${locks_dir}/${locks_filename}"`
+Default value: `undef`
 
 ##### <a name="-dconf--db--db_dir_mode"></a>`db_dir_mode`
 
@@ -499,11 +499,11 @@ The following parameters are available in the `dconf::profile` defined type:
 
 ##### <a name="-dconf--profile--profile_file"></a>`profile_file`
 
-Data type: `Stdlib::Absolutepath`
+Data type: `Optional[Stdlib::Absolutepath]`
 
-Absolute path to dconf profile file
+Absolute path to dconf profile file. Defaults to `${dconf::profile_base_dir}/${name}`
 
-Default value: `"${dconf::profile_base_dir}/${name}"`
+Default value: `undef`
 
 ##### <a name="-dconf--profile--profile_file_mode"></a>`profile_file_mode`
 
