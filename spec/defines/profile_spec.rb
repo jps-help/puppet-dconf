@@ -17,6 +17,7 @@ describe 'dconf::profile' do
       context 'without entries' do
         it { is_expected.to raise_error(Puppet::Error) }
       end
+
       context 'with simple config' do
         let(:params) do
           super().merge(
@@ -44,7 +45,7 @@ describe 'dconf::profile' do
 
         context 'profile entries' do
           it {
-            params['entries'].each do |db_name, _attrs|
+            params['entries'].each_key do |db_name|
               is_expected.to contain_concat__fragment("profile_#{title}_#{db_name}")
             end
           }
