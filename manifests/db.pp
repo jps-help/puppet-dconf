@@ -20,10 +20,12 @@
 #         'host' => "'172.16.0.1'",
 #         'enabled' => 'true',
 #       },
-#     locks => [
-#       'system/proxy/http/host',
-#       'system/proxy/http/enabled',
+#     },
+#     locks    => [
+#       '/system/proxy/http/host',
+#       '/system/proxy/http/enabled',
 #     ],
+#   }
 #
 # @example Managing multiple config files for the same db
 #   dconf::db { 'system-proxy':

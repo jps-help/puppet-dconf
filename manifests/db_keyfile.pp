@@ -7,6 +7,7 @@
 #       'system/proxy/http' => {
 #         'host'    => "'172.16.0.1'",
 #         'enabled' => 'true',
+#       },
 #     },
 #     parent_db => '/etc/dconf/db/local.d',
 #     priority  => '00',

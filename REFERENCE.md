@@ -121,10 +121,12 @@ dconf::db { 'local':
       'host' => "'172.16.0.1'",
       'enabled' => 'true',
     },
-  locks => [
-    'system/proxy/http/host',
-    'system/proxy/http/enabled',
+  },
+  locks    => [
+    '/system/proxy/http/host',
+    '/system/proxy/http/enabled',
   ],
+}
 ```
 
 ##### Managing multiple config files for the same db
@@ -297,6 +299,7 @@ dconf::db_keyfile { "example_default":
     'system/proxy/http' => {
       'host'    => "'172.16.0.1'",
       'enabled' => 'true',
+    },
   },
   parent_db => '/etc/dconf/db/local.d',
   priority  => '00',
@@ -412,7 +415,7 @@ Default value: `'present'`
 
 Data type: `Array`
 
-A hash of dconf locks
+An array of dconf locks
 
 ##### <a name="-dconf--db_locks--parent_db"></a>`parent_db`
 

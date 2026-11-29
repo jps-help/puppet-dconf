@@ -13,7 +13,7 @@
 #
 # @param ensure Set the state of the resource
 # 
-# @param locks A hash of dconf locks
+# @param locks An array of dconf locks
 # 
 # @param parent_db Absolute path to the dconf db directory (e.g. '/etc/dconf/db/local.d')
 #

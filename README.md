@@ -70,13 +70,15 @@ You can create the dconf db itself, along with a keyfile and locks file using a 
 dconf::db { 'local':
   settings => {
     'system/proxy/http' => {
-      'host' => '172.16.0.1',
+      'host' => "'172.16.0.1'",
       'enabled' => 'true',
     },
+  },
   locks => [
     '/system/proxy/http/host',
     '/system/proxy/http/enabled',
   ],
+}
 ```
 Will result in the following dconf database structure:
 ```
@@ -88,13 +90,13 @@ Will result in the following dconf database structure:
 |       `-- locks
 |           `-- 00-local_default
 ```
-#### local.d/00-default
+#### local.d/00-local_default
 ```
 [system/proxy/http]
 host = '172.16.0.1'
 enabled = true
 ```
-#### local.d/locks/00-default
+#### local.d/locks/00-local_default
 ```
 /system/proxy/http/enabled
 /system/proxy/http/host
@@ -114,7 +116,7 @@ dconf::profiles:
         order: 21
       'site':
         type: 'system'
-        order 22
+        order: 22
 dconf::dbs:
   'local':
     settings:
@@ -167,7 +169,7 @@ dconf::db { 'example1':
 ```
 Now you can create any number of dconf keyfiles or locks files.
 
-The title for each `dconf::db_keyfile` and `dconf::db_lockss` must be unique. Therefore, it's best to prefix each file with the name of the db it's being deployed to.
+The title for each `dconf::db_keyfile` and `dconf::db_locks` must be unique. Therefore, it's best to prefix each file with the name of the db it's being deployed to.
 ```
 dconf::db_keyfile { 'example1_settings':
   ensure   => 'present',
@@ -175,7 +177,7 @@ dconf::db_keyfile { 'example1_settings':
   parent_db => '/etc/dconf/db/example1.d',
   settings => {
     'system/proxy/http' => {
-      'host' => '172.16.0.1',
+      'host' => "'172.16.0.1'",
       'enabled' => 'true',
     },
   },
@@ -183,7 +185,7 @@ dconf::db_keyfile { 'example1_settings':
 
 dconf::db_locks { 'example1_settings':
   ensure   => 'present',
-  priority => '90'
+  priority => '90',
   parent_db => '/etc/dconf/db/example1.d',
   locks => [
     '/system/proxy/http/host',
