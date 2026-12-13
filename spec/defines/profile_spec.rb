@@ -50,6 +50,20 @@ describe 'dconf::profile' do
           }
         end
       end
+
+      context 'with ensure absent' do
+        let(:params) do
+          super().merge(
+            {
+              'ensure' => 'absent',
+            },
+          )
+        end
+
+        it { is_expected.to compile.with_all_deps }
+        it { is_expected.to contain_file("/etc/dconf/profile/#{title}").with_ensure('absent') }
+        it { is_expected.not_to contain_concat("profile_#{title}") }
+      end
     end
   end
 end

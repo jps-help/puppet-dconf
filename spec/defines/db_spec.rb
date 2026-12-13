@@ -42,6 +42,23 @@ describe 'dconf::db' do
         it { is_expected.to contain_dconf__db_locks("#{title}_default") }
         it { is_expected.to contain_file("/etc/dconf/db/#{title}.d/locks/00-#{title}_default") }
 
+        context 'with ensure absent' do
+          let(:params) do
+            super().merge(
+              {
+                'ensure' => 'absent',
+              },
+            )
+          end
+
+          it { is_expected.to compile.with_all_deps }
+          it { is_expected.to contain_file("/etc/dconf/db/#{title}.d").with_ensure('absent').with_force(true) }
+          it { is_expected.to contain_file("/etc/dconf/db/#{title}").with_ensure('absent').that_requires("File[/etc/dconf/db/#{title}.d]").that_notifies('Exec[dconf_update]') }
+          it { is_expected.not_to contain_dconf__db_keyfile("#{title}_default") }
+          it { is_expected.not_to contain_dconf__db_locks("#{title}_default") }
+          it { is_expected.not_to contain_file("/etc/dconf/db/#{title}.d/locks") }
+        end
+
         context 'with purge' do
           let(:params) do
             super().merge(

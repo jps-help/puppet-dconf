@@ -52,4 +52,28 @@ describe 'dconf' do
       its(:stdout) { is_expected.to eq("'172.16.0.1'\n") }
     end
   end
+
+  context 'with the profile and db absent' do
+    it_behaves_like 'an idempotent resource' do
+      let(:manifest) do
+        <<~PUPPET
+          include dconf
+
+          dconf::profile { 'user':
+            ensure => 'absent',
+          }
+
+          dconf::db { 'local':
+            ensure => 'absent',
+          }
+        PUPPET
+      end
+    end
+
+    ['/etc/dconf/profile/user', '/etc/dconf/db/local.d', '/etc/dconf/db/local'].each do |path|
+      describe file(path) do
+        it { is_expected.not_to exist }
+      end
+    end
+  end
 end

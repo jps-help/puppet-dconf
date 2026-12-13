@@ -32,6 +32,19 @@ describe 'dconf::db_keyfile' do
       it { is_expected.to contain_file("#{params['parent_db']}/#{params['priority']}-#{title}").with_content(%r{enabled = true}) }
       it { is_expected.to contain_exec('dconf_update').with_refreshonly(true) }
       it { is_expected.to contain_file("#{params['parent_db']}/#{params['priority']}-#{title}").that_notifies('Exec[dconf_update]') }
+
+      context 'with ensure absent' do
+        let(:params) do
+          super().merge(
+            {
+              'ensure' => 'absent',
+            },
+          )
+        end
+
+        it { is_expected.to compile.with_all_deps }
+        it { is_expected.to contain_file("#{params['parent_db']}/#{params['priority']}-#{title}").with_ensure('absent').that_notifies('Exec[dconf_update]') }
+      end
     end
   end
 end
