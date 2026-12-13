@@ -4,7 +4,6 @@ require 'spec_helper'
 
 describe 'dconf::profile' do
   let(:title) { 'namevar' }
-  let(:pre_condition) { 'include dconf' }
   let(:params) do
     {}
   end
@@ -40,7 +39,14 @@ describe 'dconf::profile' do
         end
 
         it { is_expected.to compile.with_all_deps }
+        it { is_expected.to contain_concat("profile_#{title}").with_path("/etc/dconf/profile/#{title}") }
         it { is_expected.to contain_concat("profile_#{title}").with_ensure('present') }
+
+        context 'with a custom profile_base_dir' do
+          let(:pre_condition) { "class { 'dconf': profile_base_dir => '/opt/dconf/profile' }" }
+
+          it { is_expected.to contain_concat("profile_#{title}").with_path("/opt/dconf/profile/#{title}") }
+        end
 
         context 'profile entries' do
           it {

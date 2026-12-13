@@ -18,7 +18,7 @@
 #     },
 #   }
 #
-# @param profile_file Absolute path to dconf profile file
+# @param profile_file Absolute path to dconf profile file. Defaults to `${dconf::profile_base_dir}/${name}`
 #
 # @param profile_file_mode File permissions for dconf profile file
 #
@@ -29,22 +29,26 @@
 # @param entries List of entries to include in the dconf profile
 #
 define dconf::profile (
-  Stdlib::Absolutepath $profile_file = "${dconf::profile_base_dir}/${name}",
+  Optional[Stdlib::Absolutepath] $profile_file = undef,
   String $profile_file_mode = '0644',
   Enum['present','absent'] $ensure = 'present',
   String $default_entry_order = '25',
   Optional[Hash] $entries = undef,
 ) {
+  include dconf
+
+  $_profile_file = pick($profile_file, "${dconf::profile_base_dir}/${name}")
+
   case $ensure {
     'present': {
       concat { "profile_${name}":
-        path  => $profile_file,
+        path  => $_profile_file,
         mode  => $profile_file_mode,
         order => 'numeric',
       }
       $entries.each |String[1] $db_name, Hash $attrs| {
         concat::fragment { "profile_${name}_${db_name}":
-          target  => $profile_file,
+          target  => $_profile_file,
           content => "${attrs['type']}-db:${db_name}\n",
           order   => get($attrs,'order',$default_entry_order),
           require => Concat["profile_${name}"],
@@ -52,7 +56,7 @@ define dconf::profile (
       }
     }
     'absent': {
-      file { $profile_file:
+      file { $_profile_file:
         ensure => 'absent',
       }
     }

@@ -50,13 +50,13 @@
 #
 # @param locks Array of dconf settings to lock
 #
-# @param db_dir Absolute path of the dconf db directory
+# @param db_dir Absolute path of the dconf db directory. Defaults to `${dconf::db_base_dir}/${name}.d`
 #
 # @param db_filename Name of the dconf db file
 #
 # @param db_file Absolute path of the dconf db file
 #
-# @param locks_dir Absolute path of the dconf db locks directory
+# @param locks_dir Absolute path of the dconf db locks directory. Defaults to `${db_dir}/locks`
 #
 # @param locks_filename Name of the dconf locks file
 #
@@ -77,12 +77,12 @@
 define dconf::db (
   Optional[Hash] $settings = undef,
   Optional[Array] $locks = undef,
-  Stdlib::Absolutepath $db_dir = "${dconf::db_base_dir}/${name}.d",
+  Optional[Stdlib::Absolutepath] $db_dir = undef,
   String $db_filename = "${name}_default",
-  Stdlib::Absolutepath $db_file = "${db_dir}/${db_filename}",
-  Stdlib::Absolutepath $locks_dir = "${db_dir}/locks",
+  Optional[Stdlib::Absolutepath] $db_file = undef,
+  Optional[Stdlib::Absolutepath] $locks_dir = undef,
   String $locks_filename = $db_filename,
-  Stdlib::Absolutepath $locks_file = "${locks_dir}/${locks_filename}",
+  Optional[Stdlib::Absolutepath] $locks_file = undef,
   String $db_dir_mode  = '0755',
   String $db_file_mode = '0644',
   String $locks_dir_mode = '0755',
@@ -90,10 +90,15 @@ define dconf::db (
   Boolean $purge = true,
   Enum['present','absent'] $ensure = 'present',
 ) {
+  include dconf
+
+  $_db_dir = pick($db_dir, "${dconf::db_base_dir}/${name}.d")
+  $_locks_dir = pick($locks_dir, "${_db_dir}/locks")
+
   case $ensure {
     'present': {
       # Settings
-      file { $db_dir:
+      file { $_db_dir:
         ensure  => 'directory',
         mode    => $db_dir_mode,
         purge   => $purge,
@@ -105,12 +110,12 @@ define dconf::db (
         dconf::db_keyfile { $db_filename:
           ensure    => $ensure,
           settings  => $settings,
-          parent_db => $db_dir,
+          parent_db => $_db_dir,
           priority  => '00',
         }
       }
       # Locks
-      file { $locks_dir:
+      file { $_locks_dir:
         ensure  => 'directory',
         mode    => $locks_dir_mode,
         purge   => $purge,
@@ -121,13 +126,13 @@ define dconf::db (
         dconf::db_locks { $locks_filename:
           ensure    => $ensure,
           locks     => $locks,
-          parent_db => $db_dir,
+          parent_db => $_db_dir,
           priority  => '00',
         }
       }
     }
     'absent': {
-      file { $db_dir:
+      file { $_db_dir:
         ensure  => 'absent',
         purge   => true,
         recurse => true,
